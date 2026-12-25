@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weapon Detection System | EfficientDet</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">🔍 WeaponGuard AI</div>
+    <div class="subtitle">Real-Time Weapon Detection with Audio Alert · EfficientDet-D3</div>
+    <div class="status-bar">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Idle</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== ALERT BANNER ===== -->
+<div id="alertBanner" class="alert-banner hidden">
+  ⚠️ WEAPON DETECTED — SECURITY ALERT
+</div>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<main>
+
+  <!-- LEFT: Upload Panel -->
+  <section class="panel upload-panel">
+    <h2>📤 Input</h2>
+
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab('image')">Image</button>
+      <button class="tab" onclick="switchTab('video')">Video</button>
+    </div>
+
+    <!-- Image upload -->
+    <div id="imageTab" class="tab-content active">
+      <label class="drop-zone" id="imageDropZone">
+        <input type="file" id="imageInput" accept="image/*" hidden onchange="handleImageUpload(this)"/>
+        <div class="drop-icon">🖼️</div>
+        <p>Click or drag an image here</p>
+        <span>JPG · PNG · JPEG</span>
+      </label>
+      <button class="btn-primary" onclick="runImageDetection()" id="detectImageBtn" disabled>
+        🔍 Detect Weapons
+      </button>
+    </div>
+
+    <!-- Video upload -->
+    <div id="videoTab" class="tab-content">
+      <label class="drop-zone" id="videoDropZone">
+        <input type="file" id="videoInput" accept="video/*" hidden onchange="handleVideoUpload(this)"/>
+        <div class="drop-icon">🎬</div>
+        <p>Click or drag a video here</p>
+        <span>MP4 · AVI · MOV</span>
+      </label>
+      <button class="btn-primary" onclick="runVideoDetection()" id="detectVideoBtn" disabled>
+        ▶ Analyse Video
+      </button>
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress-bar"><div id="progressFill"></div></div>
+        <span id="progressLabel">0%</span>
+      </div>
+    </div>
+
+    <!-- Volume control -->
+    <div class="volume-control">
+      <label>🔊 Alert Volume</label>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8"
+             oninput="document.getElementById('volLabel').textContent = Math.round(this.value*100)+'%'"/>
+      <span id="volLabel">80%</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-box">
+      <h3>📊 Session Stats</h3>
+      <div class="stats-grid">
+        <div class="stat"><span id="statAlerts">0</span><label>Alerts</label></div>
+        <div class="stat"><span id="statDetections">0</span><label>Detections</label></div>
+        <div class="stat"><span id="statTime">0s</span><label>Session</label></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTER: Detection Display -->
+  <section class="panel display-panel">
+    <h2>🖥️ Detection Output</h2>
+    <div class="canvas-wrap">
+      <img id="resultImage" src="/static/css/placeholder.svg" alt="Result" />
+      <div id="noResult" class="no-result">Upload an image or video to begin detection</div>
+    </div>
+  </section>
+
+  <!-- RIGHT: Alert & Log Panel -->
+  <section class="panel log-panel">
+    <h2>🚨 Alert Log</h2>
+
+    <div class="weapon-badges" id="weaponBadges">
+      <div class="badge" data-class="Person">👤 Person</div>
+      <div class="badge" data-class="Pistol">🔫 Pistol</div>
+      <div class="badge" data-class="Heavy Gun">💣 Heavy Gun</div>
+      <div class="badge" data-class="Knife">🔪 Knife</div>
+      <div class="badge" data-class="Pisau">⚔️ Pisau</div>
+    </div>
+
+    <div class="detection-cards" id="detectionCards">
+      <p class="muted">No detections yet.</p>
+    </div>
+
+    <div class="log-entries" id="logEntries">
+      <p class="muted">Event log will appear here.</p>
+    </div>
+
+    <button class="btn-secondary" onclick="clearLog()">🗑 Clear Log</button>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>B.Tech Project · Weapon Detection with Audio Alert using EfficientDet · CSE Dept · SITAMS, Chittoor</p>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

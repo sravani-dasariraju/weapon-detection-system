@@ -1,0 +1,9 @@
+flask>=2.0
+opencv-python>=4.5
+numpy>=1.21
+werkzeug>=2.0
+
+# For real EfficientDet inference (optional, uncomment when ready):
+# torch>=1.10
+# torchvision>=0.11
+# efficientdet-pytorch

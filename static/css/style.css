@@ -1,0 +1,225 @@
+/* ============================================================
+   Weapon Detection System · style.css
+   ============================================================ */
+
+:root {
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --surface2:  #21262d;
+  --border:    #30363d;
+  --accent:    #238636;
+  --danger:    #da3633;
+  --warn:      #d29922;
+  --text:      #e6edf3;
+  --muted:     #8b949e;
+  --radius:    10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.logo { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.3px; }
+.subtitle { color: var(--muted); font-size: 0.85rem; flex: 1; }
+.status-bar { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--muted);
+  transition: background 0.4s;
+}
+.dot.active  { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.dot.danger  { background: var(--danger); box-shadow: 0 0 8px var(--danger); animation: blink 0.6s infinite; }
+
+@keyframes blink { 50% { opacity: 0.3; } }
+
+/* ---- Alert Banner ---- */
+.alert-banner {
+  background: var(--danger);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 12px;
+  font-size: 1.05rem;
+  animation: flash 0.5s infinite alternate;
+}
+.alert-banner.hidden { display: none; }
+@keyframes flash { from { opacity: 1; } to { opacity: 0.6; } }
+
+/* ---- Main Grid ---- */
+main {
+  display: grid;
+  grid-template-columns: 280px 1fr 300px;
+  gap: 16px;
+  padding: 16px 20px;
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ---- Panel ---- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+/* ---- Tabs ---- */
+.tab-row { display: flex; gap: 6px; }
+.tab {
+  flex: 1; padding: 7px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--muted);
+  border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.tab.active, .tab:hover {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.tab-content { display: none; flex-direction: column; gap: 10px; }
+.tab-content.active { display: flex; }
+
+/* ---- Drop Zone ---- */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.drop-zone:hover { border-color: var(--accent); }
+.drop-icon { font-size: 2.2rem; }
+.drop-zone p { font-size: 0.85rem; color: var(--text); }
+.drop-zone span { font-size: 0.75rem; color: var(--muted); }
+
+/* ---- Buttons ---- */
+.btn-primary {
+  background: var(--accent); color: #fff; border: none;
+  padding: 10px 16px; border-radius: 7px; cursor: pointer;
+  font-size: 0.9rem; font-weight: 600; transition: opacity 0.2s;
+}
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary:not(:disabled):hover { opacity: 0.85; }
+.btn-secondary {
+  background: var(--surface2); color: var(--muted); border: 1px solid var(--border);
+  padding: 8px 12px; border-radius: 7px; cursor: pointer; font-size: 0.82rem;
+}
+.btn-secondary:hover { color: var(--text); }
+
+/* ---- Progress ---- */
+.progress-wrap { display: flex; align-items: center; gap: 8px; }
+.progress-wrap.hidden { display: none; }
+.progress-bar {
+  flex: 1; height: 6px; background: var(--surface2);
+  border-radius: 3px; overflow: hidden;
+}
+#progressFill {
+  height: 100%; width: 0; background: var(--accent);
+  transition: width 0.3s;
+}
+#progressLabel { font-size: 0.78rem; color: var(--muted); min-width: 36px; }
+
+/* ---- Volume ---- */
+.volume-control {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; color: var(--muted);
+}
+.volume-control input { flex: 1; accent-color: var(--accent); }
+
+/* ---- Stats ---- */
+.stats-box { background: var(--surface2); border-radius: 8px; padding: 12px; }
+.stats-box h3 { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+.stats-grid { display: flex; gap: 10px; }
+.stat {
+  flex: 1; text-align: center;
+  background: var(--surface); border-radius: 6px; padding: 8px 4px;
+}
+.stat span { display: block; font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.stat label { font-size: 0.72rem; color: var(--muted); }
+
+/* ---- Display Panel ---- */
+.display-panel { align-items: center; }
+.canvas-wrap { position: relative; width: 100%; flex: 1; min-height: 400px; display: flex; align-items: center; justify-content: center; }
+#resultImage { max-width: 100%; max-height: 60vh; border-radius: 8px; display: none; }
+.no-result {
+  color: var(--muted); font-size: 0.9rem; text-align: center;
+  border: 2px dashed var(--border); border-radius: 10px;
+  padding: 60px 30px; width: 100%;
+}
+
+/* ---- Log Panel ---- */
+.weapon-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge {
+  padding: 4px 10px; border-radius: 20px; font-size: 0.78rem;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--muted); transition: all 0.3s;
+}
+.badge.active   { background: #1f3a25; border-color: var(--accent); color: #5fda89; }
+.badge.weapon   { background: #3a1f1f; border-color: var(--danger); color: #f78080; }
+
+.detection-cards { display: flex; flex-direction: column; gap: 6px; }
+.det-card {
+  background: var(--surface2); border-radius: 7px; padding: 10px 12px;
+  border-left: 3px solid var(--accent); font-size: 0.83rem;
+}
+.det-card.weapon-card { border-left-color: var(--danger); }
+.det-card .cls { font-weight: 600; }
+.det-card .conf { color: var(--muted); font-size: 0.78rem; }
+
+.log-entries {
+  flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+  max-height: 200px;
+}
+.log-entry {
+  font-size: 0.78rem; color: var(--muted); padding: 4px 8px;
+  background: var(--surface2); border-radius: 4px;
+}
+.log-entry.danger { color: #f78080; background: #2a1515; }
+.muted { color: var(--muted); font-size: 0.82rem; }
+
+/* ---- Footer ---- */
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center; padding: 10px;
+  font-size: 0.75rem; color: var(--muted);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+}
