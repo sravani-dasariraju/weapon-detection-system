@@ -1,8 +1,10 @@
 About the Project 
+
 This is my final year BTech project. It is a deep learning-based weapon detection system designed to detect weapons such as guns and knives from images and video streams.
 The system uses the EfficientDet object detection model to identify weapons and display detection results using bounding boxes. It also provides audio alerts and email notifications when weapons are detected.
 
 Technologies Used
+
 . Python
 . EfficientDet
 . Deep Learning
@@ -13,6 +15,7 @@ Technologies Used
 . Flask
 
 Key Features
+
 . Weapon detection in images and video streams.
 . Detection of guns, pistols and knives.
 . Object localization using bounding boxes.
@@ -20,6 +23,7 @@ Key Features
 . Email notifications for detected weapons.
 
 Project Structure
+
 . app/ - Application files
 . static/ - CSS, JavaScript and other static resources
 . templates/ - HTML templates
