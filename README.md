@@ -5,7 +5,7 @@ The system uses the EfficientDet object detection model to identify weapons and 
 
 Technologies Used
 
-. Python
+Python
 . EfficientDet
 . Deep Learning
 . TensorFlow
@@ -16,7 +16,7 @@ Technologies Used
 
 Key Features
 
-. Weapon detection in images and video streams.
+Weapon detection in images and video streams.
 . Detection of guns, pistols and knives.
 . Object localization using bounding boxes.
 . Audio alerts when weapons are detected.
@@ -24,7 +24,7 @@ Key Features
 
 Project Structure
 
-. app/ - Application files
+ app/ - Application files
 . static/ - CSS, JavaScript and other static resources
 . templates/ - HTML templates
 . utils/ - Utility modules
@@ -37,4 +37,5 @@ Installation
   pip install -r requirements. txt
 
 Project Status
+
 Completed - Final Year B.Tech Project.
