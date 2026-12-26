@@ -39,3 +39,15 @@ Installation
 Project Status
 
 Completed - Final Year B.Tech Project.
+
+
+Project Screenshots
+
+1. User Registration
+   User Registration(registration.png)
+
+2. Weapon Detection
+   Weapon Detection(Weapon Detection.png)
+
+3. Detection result and Alert
+   Detection result and Alert(Detection Alert.png)
