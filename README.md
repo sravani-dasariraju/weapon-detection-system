@@ -49,11 +49,26 @@ Weapon-Detection-with-Audio-Alert-Using-EfficientDet/
 
 
 Installation
-1. Clone this repository.
-2. Create and activate a Python virtual environment.
-3. Install dependencies.
-  pip install -r requirements. txt
 
+1. Clone the repository:
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+2. Navigate to the project folder:
+
+cd Weapon-Detection-with-Audio-Alert-Using-EfficientDet
+
+3. Install the required dependencies:
+
+pip install -r requirements.txt
+
+4. Run the application:
+
+python app.py
+
+5. Open the local URL displayed in the terminal in your web browser.
+
+   
 Project Status
 
 Completed - Final Year B.Tech Project.
