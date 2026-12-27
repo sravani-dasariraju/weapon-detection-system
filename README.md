@@ -1,7 +1,8 @@
 About the Project 
 
-This is my final year BTech project. It is a deep learning-based weapon detection system designed to detect weapons such as guns and knives from images and video streams.
-The system uses the EfficientDet object detection model to identify weapons and display detection results using bounding boxes. It also provides audio alerts and email notifications when weapons are detected.
+This is my final year BTech project, titled Weapon Detection With Audio Alert Using EfficientDet.
+It is a deep learning-based application designed to detect weapons from images or video input using the EfficientDet object detection model. The system identifies potential weapons and generates audio alerts when a weapon is detected.
+The project aims to support security monitoring by enabling faster weapon identification and alert generation.
 
 Technologies Used
 
