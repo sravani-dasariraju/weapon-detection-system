@@ -71,7 +71,9 @@ python app.py
    
 Project Status
 
-Completed - Final Year B.Tech Project.
+Status: Completed
+
+This project was developed as part of my final-year BTech academic work. The weapon detection system uses EfficientDet for weapon identification and provides audio alerts when a weapon is detected.
 
 
 ## Project Screenshots
