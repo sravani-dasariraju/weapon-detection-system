@@ -7,10 +7,15 @@ The project aims to support security monitoring by enabling faster weapon identi
 Technologies Used
 
  Programming Language: Python
+ 
  Deep Learning Model: EfficientDet
+ 
  Computer Vision Library: OpenCV
+ 
  Web Frameworks: Django and Flask
+ 
  Frontend: HTML, CSS, JavaScript
+ 
  Email Notifications: SMTP( Simple Mail Transfer Protocol)
 
 Key Features
