@@ -34,11 +34,19 @@ Key Features
 
 Project Structure
 
- app/ - Application files
-. static/ - CSS, JavaScript and other static resources
-. templates/ - HTML templates
-. utils/ - Utility modules
-. requirements.txt - Project dependencies
+Weapon-Detection-with-Audio-Alert-Using-EfficientDet/
+│
+├── static/                 # Static files (CSS, JavaScript, images)
+├── templates/              # HTML templates
+├── utils/                  # Utility functions and supporting modules
+├── .gitignore              # Files excluded from Git tracking
+├── app.py                  # Main application file
+├── detection_alert.png     # Detection alert screenshot
+├── registration.png        # Registration page screenshot
+├── requirements.txt       # Project dependencies
+├── weapon_detextion.png   # Weapon detection screenshot
+└── README.md               # Project documentation
+
 
 Installation
 1. Clone this repository.
