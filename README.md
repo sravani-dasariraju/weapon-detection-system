@@ -47,7 +47,7 @@ Completed - Final Year B.Tech Project.
    ![User Registration](registration.png)
 
 ### 2. Weapon Detection
-   ![Weapon Detection](Weapon Detection.png)
+   ![Weapon Detection](weapon_detection.png)
 
 ### 3. Detection result and Alert
-   ![Detection result and Alert](Detection Alert.png)
+   ![Detection result and Alert](detection_alert.png)
