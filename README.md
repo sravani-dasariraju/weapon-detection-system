@@ -20,11 +20,17 @@ Technologies Used
 
 Key Features
 
-Weapon detection in images and video streams.
-. Detection of guns, pistols and knives.
-. Object localization using bounding boxes.
-. Audio alerts when weapons are detected.
-. Email notifications for detected weapons.
+ Weapon Detection: Detects weapons from images and video input using the EfficientDet deep learning model.
+
+ Real-Time Monitoring: Supports video-based monitoring for identifying potential weapons.
+
+ Audio Alerts: Generates audio alerts when a weapon is detected.
+
+ Email Notifications: Uses SMTP to send email alerts.
+
+ Web Interface: Provides a user-friendly interface through Django and Flask.
+
+ Image Processing: Uses OpenCV for image and video processing.
 
 Project Structure
 
